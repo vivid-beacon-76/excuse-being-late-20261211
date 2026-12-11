@@ -16,6 +16,7 @@ def run():
     assert "9:47" in line and "6:00" in line
     try:
         makedirs("output", exist_ok=True)
+        chmod("output", 0o755)
         with open(OUT, "w", encoding="utf-8") as handle:
             handle.write(line)
         chmod(OUT, 0o644)
