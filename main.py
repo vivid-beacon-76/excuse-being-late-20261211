@@ -13,6 +13,7 @@ def run():
     line = "".join(PARTS)
     assert line == line.strip()
     assert 1 <= len(line) <= MAX_LEN
+    assert "9:47" in line and "6:00" in line
     try:
         makedirs("output", exist_ok=True)
         with open(OUT, "w", encoding="utf-8") as handle:
