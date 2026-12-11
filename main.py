@@ -1,29 +1,23 @@
-import os as _os
+from os import chmod, makedirs
+from os import path as _path
 
-TEXT = (
-    "My Uber driver Dave took a wrong turn at 7:42, drove into a wedding, "
-    "and I caught the bouquet before I caught a cab."
-)
-LIMIT = 120
-
-
-def build():
-    line = TEXT.strip()
-    assert 1 <= len(line) <= LIMIT
-    return line
-
-
-def target():
-    return _os.path.join("output", "entry.txt")
+PARTS = [
+    "I woke at 9:47 to 14 missed calls, my boss's text — ",
+    "'where are you?' — and my cat asleep on the alarm I set for 6:00.",
+]
+MAX_LEN = 120
+OUT = _path.join("output", "entry.txt")
 
 
 def run():
-    line = build()
+    line = "".join(PARTS)
+    assert line == line.strip()
+    assert 1 <= len(line) <= MAX_LEN
     try:
-        _os.makedirs("output", exist_ok=True)
-        with open(target(), "w", encoding="utf-8") as handle:
+        makedirs("output", exist_ok=True)
+        with open(OUT, "w", encoding="utf-8") as handle:
             handle.write(line)
-        _os.chmod(target(), 0o644)
+        chmod(OUT, 0o644)
     except OSError:
         pass
     print(line)
